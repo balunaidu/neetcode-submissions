@@ -5,17 +5,13 @@ class Solution {
      * @return {number[]}
      */
     twoSum(nums, target) {
-        let reminingObj = {};
-        for(let i = 0; i < nums.length;i++){
-            if(i==0){
-                reminingObj = {[nums[i]]:{[nums[i]]: target - nums[i], index: i}};
-            }else if(reminingObj[target-nums[i]]){
-                console.log(reminingObj)
-                return [reminingObj[target-nums[i]].index , i]
-            }else {
-                reminingObj[nums[i]] = {[nums[i]]: target - nums[i], index: i};
+         const map = {};
+        for(let i=0; i < nums.length;i++){
+            if(map[target-nums[i]] !== undefined ){
+                return [map[target-nums[i]], i]
+            } else {
+                map[nums[i]] = i;
             }
         }
-
     }
 }
