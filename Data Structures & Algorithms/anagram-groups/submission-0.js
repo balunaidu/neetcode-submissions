@@ -4,19 +4,31 @@ class Solution {
      * @return {string[][]}
      */
     groupAnagrams(strs) {
-        const frequancyMap = {};
-        for(let s of strs){
-        const frequancyCounter = new Array(26).fill(0); 
-            for(let str of s){
-           frequancyCounter[str.charCodeAt() - 'a'.charCodeAt()]++
-            }
-            const freQCounter = frequancyCounter.join('#');
-            if(!frequancyMap[freQCounter]){
-                frequancyMap[freQCounter] = [s];
-            }else {
-                frequancyMap[freQCounter].push(s)
-            }
+        const map = new Map();
+        const finalArr = [];
+       const alphavalue = (str)=>{
+        const alphaArr = new Array(26).fill(0);
+        for(let i = 0; i < str.length; i++) {
+            const charValue = str[i].charCodeAt() - 'a'.charCodeAt();
+            alphaArr[charValue] += 1;
         }
-        return Object.values(frequancyMap)
+        return alphaArr.join('');
+       }
+
+       for(let i =0; i < strs.length; i++){
+        const strValue = alphavalue(strs[i]);
+        if(map.has(strValue)){
+    map.get(strValue).push(strs[i])
+        } else {
+            map.set(strValue, [strs[i]])
+        }
+       }
+
+       for( const value of map.values()){
+        finalArr.push(value);
+       }
+
+       return finalArr;
+
     }
 }
